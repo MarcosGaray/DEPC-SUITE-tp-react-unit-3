@@ -12,18 +12,18 @@ function getContactById(id) {
     }
 }
 
-function updateContact(update_contact,contact_id) {
+/* function updateContact(update_contact,contact_id) {
     for (const contact of contacts_data) {
         if (Number(contact.contact_id) === Number(contact_id)) {
             return contact = update_contact;
         }
     }
 }
-
+ */
 
 
 export { 
     getContactList,
     getContactById,
-    updateContact
+    //updateContact
 }
