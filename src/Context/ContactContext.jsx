@@ -5,7 +5,7 @@ import { Outlet } from "react-router";
 //service
 import { 
     getContactList,
-    updateContact
+/*     updateContact */
 } from "../services/contactServices";
 
 export const ContactContext = createContext();
