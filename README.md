@@ -2,6 +2,11 @@
 
 Aplicación de mensajería inspirada en WhatsApp Web, desarrollada con React y Vite.
 
+## Enlaces
+
+- Repositorio: https://github.com/MarcosGaray/DEPC-SUITE-tp-react-unit-3
+- Aplicación publicada: https://depc-suite-tp-react-unit-3.vercel.app
+
 ## Desafío
 
 EdgeChat permite recorrer una lista de chats, abrir una conversación, leer los mensajes y responder. También incluye un directorio de contactos con búsqueda y filtros, un formulario para agregar contactos y un tema claro/oscuro. La aplicación está pensada para funcionar de 320px a 2000px de ancho.
@@ -86,7 +91,9 @@ npm run preview
 
 ## Deploy
 
-El proyecto está preparado para Vercel. El archivo `vercel.json` redirige todas las rutas a `index.html` para que funcione la navegación del router.
+La aplicación está publicada en Vercel: https://depc-suite-tp-react-unit-3.vercel.app
+
+El archivo `vercel.json` redirige todas las rutas a `index.html` para que funcione la navegación del router.
 
 ## Dificultades presentadas
 
