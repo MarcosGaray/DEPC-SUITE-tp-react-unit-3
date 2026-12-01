@@ -1,0 +1,126 @@
+.contact-form-modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+    background-color: var(--color-overlay);
+}
+
+.contact-form-modal__panel {
+    width: 100%;
+    max-width: 420px;
+    padding: 18px;
+    border-radius: var(--radius-medium);
+    background-color: var(--color-panel);
+    box-shadow: var(--shadow-modal);
+}
+
+.contact-form-modal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.contact-form-modal__title {
+    font-size: 20px;
+}
+
+.contact-form-modal__close {
+    padding: 4px 0;
+    border: none;
+    background-color: transparent;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.contact-form-modal__form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.contact-form-modal__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.contact-form-modal__label {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--color-text-muted);
+}
+
+.contact-form-modal__input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background-color: var(--color-panel);
+}
+
+.contact-form-modal__input:focus {
+    border-color: var(--color-brand);
+}
+
+.contact-form-modal__hint {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.contact-form-modal__hint--error {
+    color: var(--color-danger);
+    font-weight: bold;
+}
+
+.contact-form-modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.contact-form-modal__cancel {
+    padding: 10px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    background-color: var(--color-panel);
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.contact-form-modal__cancel:hover {
+    background-color: var(--color-panel-soft);
+}
+
+.contact-form-modal__submit {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 20px;
+    background-color: var(--color-brand);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.contact-form-modal__submit:hover {
+    background-color: var(--color-brand-strong);
+}
+
+.contact-form-modal__submit:disabled {
+    background-color: var(--color-border);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+}

@@ -1,7 +1,6 @@
-import { use, useContext, createContext, useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { createContext, useContext } from "react";
+import { Outlet, useParams } from "react-router";
 import { ContactContext } from "./ContactContext";
-import { Outlet } from "react-router";
 
 export const ContactDetailContext = createContext();
 
@@ -14,21 +13,31 @@ function ContactDetailContextProvider() {
     const contact = getContactById(contact_id);
 
     function addNewMessage(new_message_text) {
+        if (!contact) return
+
+        const messages = contact.messages || []
         const new_message = {
-            message_id: contact.messages.length + 1,
+            message_id: messages.length + 1,
             message_content: new_message_text,
-            message_status: 'UNSEEN',
+            message_status: "UNSEEN",
             message_created_at: new Date(),
             send_by_me: true
         }
 
-        updateContactById({...contact, messages: [...contact.messages, new_message]}, contact_id);
+        updateContactById({
+            ...contact,
+            last_message_content: new_message_text,
+            last_message_created_at: new_message.message_created_at,
+            last_message_status: "SEEN",
+            messages: [...messages, new_message]
+        }, contact_id)
     }
 
     const providerValues = {
         contact,
         addNewMessage
     }
+
     return (
         <ContactDetailContext.Provider value={providerValues}>
             <Outlet />

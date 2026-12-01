@@ -1,0 +1,11 @@
+.contact-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-list__state {
+    padding: 24px 16px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--color-text-muted);
+}

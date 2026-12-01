@@ -1,31 +1,60 @@
-import { use, useContext, useEffect } from "react";
-import { ContactDetailContext } from "../../Context/ContactDetailContext";
-import { ContactContext } from "../../Context/ContactContext";
-import MessageList from "../../Components/MessageList/MessageList";
-import NewMessageForm from "../../Components/NewMessageForm/NewMessageForm";
+import { useContext, useEffect } from 'react'
+import { Link } from 'react-router'
+
+//Context
+import { ContactContext } from '../../Context/ContactContext'
+import { ContactDetailContext } from '../../Context/ContactDetailContext'
+
+//Components
+import ContactSidebar from '../../Components/ContactSidebar/ContactSidebar'
+import ChatHeader from '../../Components/ChatHeader/ChatHeader'
+import MessageList from '../../Components/MessageList/MessageList'
+import NewMessageForm from '../../Components/NewMessageForm/NewMessageForm'
 
 export default function ContactDetailScreen() {
-    const { contact } = useContext(ContactDetailContext);
-    const { updateContactById } = useContext(ContactContext);
-    
-    console.log(contact);
-    
-    if(!contact) return (<p>No hay contactos</p>)
-        
-    //A los 3 segundos de ejecutarse quiero que el nombre del contacto cambie EJEMPLO
+    const { contact } = useContext(ContactDetailContext)
+    const { loadingContacts, markContactAsSeen } = useContext(ContactContext)
 
-    const handleOnClick = () =>{
-        updateContactById({...contact, contact_name: 'Pepe'}, contact.contact_id);
-    }
+    useEffect(() => {
+        if (loadingContacts || !contact) return
 
+        setTimeout(() => {
+            markContactAsSeen(contact.contact_id)
+        }, 0)
+    }, [loadingContacts, contact, markContactAsSeen])
 
     return (
-        <div>
-            <h1>Detalle de contacto</h1>
-            <h2>{contact.contact_name}</h2>
-            <button onClick={handleOnClick}>Cambiar nombre</button>
-            <MessageList/>
-            <NewMessageForm/>
+        <div className="app-layout app-layout--conversation">
+            <div className="app-layout__sidebar">
+                <ContactSidebar />
+            </div>
+            <main className="app-layout__main">
+                {
+                    loadingContacts && (
+                        <section className="page-state">
+                            <p className="page-state__text">Cargando conversación...</p>
+                        </section>
+                    )
+                }
+                {
+                    !loadingContacts && !contact && (
+                        <section className="page-state">
+                            <h2 className="page-state__title">Chat no encontrado</h2>
+                            <p className="page-state__text">El contacto que buscás no existe o ya no está disponible.</p>
+                            <Link to="/" className="page-state__link">Volver a los chats</Link>
+                        </section>
+                    )
+                }
+                {
+                    !loadingContacts && contact && (
+                        <>
+                            <ChatHeader contact={contact} />
+                            <MessageList />
+                            <NewMessageForm />
+                        </>
+                    )
+                }
+            </main>
         </div>
     )
 }

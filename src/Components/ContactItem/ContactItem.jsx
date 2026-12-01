@@ -1,8 +1,11 @@
-import { Link } from 'react-router';
+import { Link, useParams } from 'react-router'
 
-//Context
-import { useContext } from 'react';
-import { ThemeContext } from '../../Context/ThemeContext';
+//Components
+import ContactAvatar from '../ContactAvatar/ContactAvatar'
+
+//utils
+import { getFormatListDate } from '../../utils/formatDate'
+import { getUnreadCount } from '../../utils/getUnreadCount'
 
 //style
 import './ContactItem.css'
@@ -10,24 +13,32 @@ import './ContactItem.css'
 export default function ContactItem({
     contact,
 }) {
-    const { isDarkMode } = useContext(ThemeContext);
-    const { last_message_created_at } = contact
-
-    function parseDate(date) {
-        return date.toLocaleString('es-ES', { hour: 'numeric', minute: 'numeric' });
-    }
+    const { contact_id } = useParams()
+    const is_active = Number(contact_id) === Number(contact.contact_id)
+    const unread_count = getUnreadCount(contact)
 
     return (
-        /* El ancla regarga la página 
-            Con Link... SPA= SINGLE PAGE APPLICATION
-        */
-        <Link 
-            to={`/contact/${contact.contact_id}`}
-            className={isDarkMode ? 'dark-mode' : ''}>
-            <h3>{contact.contact_name}</h3>
-            <img src={contact.contact_avatar} alt={contact.contact_name} width={50}/>
-            <p>{contact.last_message_content}</p>
-            <p>{parseDate(last_message_created_at)}</p>
-        </Link>
+        <li className="contact-item">
+            <Link
+                to={`/contact/${contact.contact_id}`}
+                className={is_active ? 'contact-item__link contact-item__link--active' : 'contact-item__link'}
+            >
+                <ContactAvatar contact={contact} />
+                <div className="contact-item__body">
+                    <div className="contact-item__top">
+                        <p className="contact-item__name">{contact.contact_name}</p>
+                        <span className="contact-item__time">{getFormatListDate(contact.last_message_created_at)}</span>
+                    </div>
+                    <div className="contact-item__bottom">
+                        <p className="contact-item__message">{contact.last_message_content}</p>
+                        {
+                            unread_count > 0 && (
+                                <span className="contact-item__badge">{unread_count}</span>
+                            )
+                        }
+                    </div>
+                </div>
+            </Link>
+        </li>
     )
 }

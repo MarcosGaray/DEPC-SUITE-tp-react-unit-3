@@ -1,12 +1,11 @@
-import { createContext } from "react";
-import { useState, useEffect } from "react";
+import { createContext, useEffect, useState } from "react";
 import { Outlet } from "react-router";
 
 //service
-import { 
-    getContactList,
-/*     updateContact */
-} from "../services/contactServices";
+import { getContactList, sortContacts } from "../services/contactServices";
+
+//utils
+import { getUnreadCount } from "../utils/getUnreadCount";
 
 export const ContactContext = createContext();
 
@@ -14,54 +13,85 @@ function ContactContextProvider() {
     const [contacts, setContacts] = useState([])
     const [loadingContacts, setLoadingContacts] = useState(true)
 
-    function loadContacts () {
-        setLoadingContacts(true)
-        setTimeout(()=>{
-            const contact_list_response = getContactList()
-            setContacts(contact_list_response)
-            setLoadingContacts(false)
-        }, 2000)
-    }
-
     useEffect(() => {
-        loadContacts()
+        setTimeout(() => {
+            setContacts(getContactList())
+            setLoadingContacts(false)
+        }, 800)
     }, [])
 
-    console.log(
-        'Cargando', loadingContacts,
-        '\nContact list', contacts
-    );
-
     function getContactById(contact_id) {
-        if(!contacts || loadingContacts) return
+        if (!contacts || loadingContacts) return
 
-        return contacts.find(contact => Number(contact.contact_id) === Number(contact_id))
+        return contacts.find((contact) => Number(contact.contact_id) === Number(contact_id))
     }
 
-    function updateContactById(update_contact,contact_id) {
-        if(!contacts || loadingContacts) return
+    function updateContactById(update_contact, contact_id) {
+        if (!contacts || loadingContacts) return
 
-        const contactsUpdated = [...contacts].map(contact => {
-            if(Number(contact.contact_id) === Number(contact_id)) return update_contact
+        const contacts_updated = contacts.map((contact) => {
+            if (Number(contact.contact_id) === Number(contact_id)) return update_contact
             return contact
         })
-        setContacts(contactsUpdated)
-
-        /* updateContact(update_contact,contact_id);
-        loadContacts(); */
-
+        setContacts(sortContacts(contacts_updated))
     }
-    
+
+    function addContact(contact_data) {
+        setContacts((current_contacts) => {
+            const contact_ids = current_contacts.map((contact) => contact.contact_id)
+            const next_contact_id = contact_ids.length === 0 ? 1 : Math.max(...contact_ids) + 1
+
+            const new_contact = {
+                contact_id: next_contact_id,
+                contact_name: contact_data.contact_name,
+                contact_phone: contact_data.contact_phone,
+                contact_avatar: '',
+                last_message_created_at: new Date(),
+                last_message_content: 'Sin mensajes todavía',
+                last_message_status: 'SEEN',
+                messages: []
+            }
+
+            return sortContacts([...current_contacts, new_contact])
+        })
+    }
+
+    function markContactAsSeen(contact_id) {
+        setContacts((current_contacts) => {
+            let has_changes = false
+
+            const contacts_updated = current_contacts.map((contact) => {
+                if (Number(contact.contact_id) !== Number(contact_id)) return contact
+                if (getUnreadCount(contact) === 0) return contact
+
+                has_changes = true
+                const messages_seen = contact.messages.map((message) => {
+                    if (!message.send_by_me && message.message_status === "UNSEEN") {
+                        return { ...message, message_status: "SEEN" }
+                    }
+                    return message
+                })
+
+                return { ...contact, last_message_status: "SEEN", messages: messages_seen }
+            })
+
+            if (!has_changes) return current_contacts
+
+            return sortContacts(contacts_updated)
+        })
+    }
+
     const providerValues = {
         loadingContacts,
         contacts,
-        loadContacts,
         getContactById,
-        updateContactById
+        updateContactById,
+        addContact,
+        markContactAsSeen
     }
 
     return (
-        <ContactContext.Provider 
+        <ContactContext.Provider
             value={providerValues}
         >
             <Outlet/>

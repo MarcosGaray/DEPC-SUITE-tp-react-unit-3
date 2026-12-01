@@ -1,28 +1,18 @@
-import { useContext } from 'react'
-
-//Components
 import ContactItem from '../ContactItem/ContactItem'
 
-//Context
-import { ContactContext } from '../../Context/ContactContext'
+//style
+import './ContactList.css'
 
-export default function ContactList() {
-    const { contacts, loadingContacts } = useContext(ContactContext);
-    
-    if (loadingContacts) return (
-        <div>
-            <p>Loading...</p>
-        </div>
-    )
-
+export default function ContactList({
+    contacts,
+    emptyMessage = 'No hay chats todavía',
+}) {
     if (!contacts || contacts.length === 0) return (
-        <div>
-            <p>No hay contactos en los chats</p>
-        </div>
+        <p className="contact-list__state">{emptyMessage}</p>
     )
 
     return (
-        <div>
+        <ul className="contact-list">
             {
                 contacts.map((contact) => {
                     return <ContactItem 
@@ -31,6 +21,6 @@ export default function ContactList() {
                             />;
                 })
             }
-        </div>
+        </ul>
     )
 }

@@ -1,0 +1,47 @@
+.message {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-width: 78%;
+    padding: 6px 9px 7px;
+    border-radius: 8px;
+    background-color: var(--color-bubble-in);
+    color: var(--color-bubble-text);
+    box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+}
+
+.message--in {
+    align-self: flex-start;
+    border-bottom-left-radius: 0;
+}
+
+.message--out {
+    align-self: flex-end;
+    border-bottom-right-radius: 0;
+    background-color: var(--color-bubble-out);
+}
+
+.message__text {
+    font-size: 15px;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+.message__meta {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--color-bubble-meta-in);
+}
+
+.message--out .message__meta {
+    color: var(--color-bubble-meta);
+}
+
+@media screen and (min-width: 1350px) {
+    .message {
+        max-width: 65%;
+    }
+}

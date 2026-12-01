@@ -1,0 +1,38 @@
+.chat-welcome {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 32px 24px;
+    text-align: center;
+    background-color: var(--color-chat);
+}
+
+.chat-welcome__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background-color: var(--color-brand);
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.chat-welcome__title {
+    font-size: 26px;
+}
+
+.chat-welcome__text {
+    max-width: 420px;
+}
+
+.chat-welcome__hint {
+    max-width: 420px;
+    font-size: 14px;
+    color: var(--color-text-muted);
+}

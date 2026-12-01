@@ -1,0 +1,32 @@
+.message-list {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 12px;
+    background-color: var(--color-chat);
+}
+
+.message-list__date {
+    align-self: center;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background-color: var(--color-panel);
+    color: var(--color-text-muted);
+    font-size: 11px;
+    box-shadow: 0 1px 1px rgba(11, 20, 26, 0.08);
+}
+
+.message-list__empty {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--color-text-muted);
+    background-color: var(--color-chat);
+}

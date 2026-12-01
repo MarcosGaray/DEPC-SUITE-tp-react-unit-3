@@ -1,0 +1,22 @@
+.contact-avatar {
+    flex-shrink: 0;
+    width: 49px;
+    height: 49px;
+    border-radius: 50%;
+    background-color: var(--color-panel-soft);
+}
+
+.contact-avatar--header {
+    width: 40px;
+    height: 40px;
+}
+
+.contact-avatar--initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-brand);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+}
